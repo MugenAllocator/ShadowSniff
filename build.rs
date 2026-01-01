@@ -24,6 +24,7 @@
  * SOFTWARE.
  */
 use std::env;
+use winres;
 
 fn main() {
     let before = env::var("CARGO_FEATURE_MESSAGE_BOX_BEFORE_EXECUTION").is_ok();
@@ -34,4 +35,9 @@ fn main() {
             "Only one of `message_box_before_execution` or `message_box_after_execution` can be enabled at a time."
         );
     }
+
+    winres::WindowsResource::new()
+        .set_icon("res/icon.ico") // Path to your icon
+        .compile()
+        .expect("Failed to compile Windows resources");
 }
